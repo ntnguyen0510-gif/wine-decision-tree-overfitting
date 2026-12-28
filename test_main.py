@@ -14,13 +14,15 @@ def test_pipeline_outputs() -> None:
     data = json.loads(results_path.read_text(encoding="utf-8"))
     assert data["dataset"]["n_samples"] == 178
     assert data["dataset"]["n_features"] == 13
+    assert data["dataset"]["missing_values"] == 0
+    assert data["dataset"]["duplicate_rows"] == 0
     assert data["dataset"]["n_train"] + data["dataset"]["n_test"] == 178
-    assert len(data["model_comparison"]) == 3
+    assert len(data["dataset"]["feature_summary"]) == 13
+    assert len(data["model_comparison"]) == 4
+    assert len(data["criterion_comparison"]) == 4
 
     by_name = {m["model"]: m for m in data["model_comparison"]}
     unpruned = by_name["Unpruned"]
-    pre = by_name["Pre-pruned"]
-    post = by_name["Post-pruned (ccp)"]
 
     for m in data["model_comparison"]:
         assert 0.0 <= m["cv_acc_mean"] <= 1.0
@@ -29,17 +31,17 @@ def test_pipeline_outputs() -> None:
         assert m["cv_f1_var"] >= 0.0
         assert 0.0 <= m["test_acc"] <= 1.0
         assert 0.0 <= m["test_f1"] <= 1.0
-
-    # Cây cắt tỉa không được phức tạp hơn cây chưa cắt tỉa
-    assert pre["n_leaves"] <= unpruned["n_leaves"]
-    assert post["n_leaves"] <= unpruned["n_leaves"]
+        assert m["n_leaves"] <= unpruned["n_leaves"]
 
     for fname in [
+        "00_eda.png",
         "01_max_depth.png",
         "02_min_samples_leaf.png",
         "03_ccp_and_comparison.png",
         "04_trees.png",
+        "05_eval_and_importance.png",
         "comparison.csv",
+        "eda_summary.csv",
         "results.json",
     ]:
         assert (Path(OUTPUT_DIR) / fname).stat().st_size > 0, f"Missing or empty: {fname}"

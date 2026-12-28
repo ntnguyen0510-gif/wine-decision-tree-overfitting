@@ -1,15 +1,16 @@
 {
+  "environment": {
+    "python": "3.14.2",
+    "scikit_learn": "1.10.0",
+    "numpy": "2.4.1",
+    "matplotlib": "3.10.8"
+  },
   "dataset": {
     "name": "scikit-learn load_wine()",
     "n_samples": 178,
     "n_features": 13,
     "n_train": 142,
     "n_test": 36,
-    "class_distribution": {
-      "class_0": 59,
-      "class_1": 71,
-      "class_2": 48
-    },
     "feature_names": [
       "alcohol",
       "malic_acid",
@@ -24,6 +25,111 @@
       "hue",
       "od280/od315_of_diluted_wines",
       "proline"
+    ],
+    "class_names": [
+      "class_0",
+      "class_1",
+      "class_2"
+    ],
+    "missing_values": 0,
+    "duplicate_rows": 0,
+    "class_distribution": {
+      "class_0": 59,
+      "class_1": 71,
+      "class_2": 48
+    },
+    "feature_summary": [
+      {
+        "feature": "alcohol",
+        "mean": 13.00061797752809,
+        "std": 0.8118265380058575,
+        "min": 11.03,
+        "max": 14.83
+      },
+      {
+        "feature": "malic_acid",
+        "mean": 2.3363483146067416,
+        "std": 1.1171460976144627,
+        "min": 0.74,
+        "max": 5.8
+      },
+      {
+        "feature": "ash",
+        "mean": 2.3665168539325845,
+        "std": 0.27434400906081485,
+        "min": 1.36,
+        "max": 3.23
+      },
+      {
+        "feature": "alcalinity_of_ash",
+        "mean": 19.49494382022472,
+        "std": 3.339563767173505,
+        "min": 10.6,
+        "max": 30.0
+      },
+      {
+        "feature": "magnesium",
+        "mean": 99.74157303370787,
+        "std": 14.282483515295665,
+        "min": 70.0,
+        "max": 162.0
+      },
+      {
+        "feature": "total_phenols",
+        "mean": 2.295112359550562,
+        "std": 0.6258510488339893,
+        "min": 0.98,
+        "max": 3.88
+      },
+      {
+        "feature": "flavanoids",
+        "mean": 2.0292696629213487,
+        "std": 0.9988586850169467,
+        "min": 0.34,
+        "max": 5.08
+      },
+      {
+        "feature": "nonflavanoid_phenols",
+        "mean": 0.3618539325842696,
+        "std": 0.12445334029667937,
+        "min": 0.13,
+        "max": 0.66
+      },
+      {
+        "feature": "proanthocyanins",
+        "mean": 1.5908988764044945,
+        "std": 0.5723588626747613,
+        "min": 0.41,
+        "max": 3.58
+      },
+      {
+        "feature": "color_intensity",
+        "mean": 5.058089882022472,
+        "std": 2.318285871822413,
+        "min": 1.28,
+        "max": 13.0
+      },
+      {
+        "feature": "hue",
+        "mean": 0.9574494382022471,
+        "std": 0.22857156582982338,
+        "min": 0.48,
+        "max": 1.71
+      },
+      {
+        "feature": "od280/od315_of_diluted_wines",
+        "mean": 2.6116853932584267,
+        "std": 0.7099904287650504,
+        "min": 1.27,
+        "max": 4.0
+      },
+      {
+        "feature": "proline",
+        "mean": 746.8932584269663,
+        "std": 314.9074742768491,
+        "min": 278.0,
+        "max": 1680.0
+      }
     ]
   },
   "cv": {
@@ -386,6 +492,21 @@
     "acc_gap": 0.0899261083743842,
     "f1_gap": 0.08758377862048605
   },
+  "moderate_ccp_tol": 0.005,
+  "moderate_post_pruned": {
+    "ccp_alpha": 0.013723365836041881,
+    "n_leaves_full_train": 4,
+    "train_acc_mean": 0.9985918335662163,
+    "cv_acc_mean": 0.9086699507389162,
+    "cv_acc_std": 0.058304212992362714,
+    "cv_acc_var": 0.003399381252658797,
+    "train_f1_mean": 0.9986433377090285,
+    "cv_f1_mean": 0.9109770101218884,
+    "cv_f1_std": 0.05670807811549708,
+    "cv_f1_var": 0.0032158061235533185,
+    "acc_gap": 0.08992188282730007,
+    "f1_gap": 0.0876663275871401
+  },
   "ccp_1se_threshold": 0.9043189521741547,
   "best_post_pruned": {
     "ccp_alpha": 0.07299566630552548,
@@ -473,7 +594,22 @@
           "f1-score": 0.9449614374099499,
           "support": 36.0
         }
-      }
+      },
+      "feature_importances": [
+        0.0,
+        0.018737746946161968,
+        0.02016328534128175,
+        0.02086547645286899,
+        0.0,
+        0.0,
+        0.40807302585314953,
+        0.0,
+        0.0,
+        0.4001890722995693,
+        0.0,
+        0.020986276579701413,
+        0.11098511652726709
+      ]
     },
     {
       "model": "Pre-pruned",
@@ -545,10 +681,111 @@
           "f1-score": 0.9437710437710438,
           "support": 36.0
         }
-      }
+      },
+      "feature_importances": [
+        0.0,
+        0.007000084009224156,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.4335260361546006,
+        0.0,
+        0.0,
+        0.4415662148058057,
+        0.0,
+        0.0,
+        0.11790766503036972
+      ]
     },
     {
-      "model": "Post-pruned (ccp)",
+      "model": "Post-pruned (moderate)",
+      "params": {
+        "ccp_alpha": 0.013723365836041881
+      },
+      "train_acc_mean": 0.9985918335662163,
+      "cv_acc_mean": 0.9086699507389162,
+      "cv_acc_std": 0.058304212992362714,
+      "cv_acc_var": 0.003399381252658797,
+      "train_f1_mean": 0.9986433377090285,
+      "cv_f1_mean": 0.9109770101218884,
+      "cv_f1_std": 0.05670807811549708,
+      "cv_f1_var": 0.0032158061235533185,
+      "acc_gap": 0.08992188282730007,
+      "f1_gap": 0.0876663275871401,
+      "test_acc": 0.9444444444444444,
+      "test_f1": 0.9474747474747475,
+      "tree_depth": 3,
+      "n_leaves": 4,
+      "n_nodes": 7,
+      "confusion_matrix": [
+        [
+          10,
+          2,
+          0
+        ],
+        [
+          0,
+          14,
+          0
+        ],
+        [
+          0,
+          0,
+          10
+        ]
+      ],
+      "classification_report": {
+        "0": {
+          "precision": 1.0,
+          "recall": 0.8333333333333334,
+          "f1-score": 0.9090909090909091,
+          "support": 12.0
+        },
+        "1": {
+          "precision": 0.875,
+          "recall": 1.0,
+          "f1-score": 0.9333333333333333,
+          "support": 14.0
+        },
+        "2": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 10.0
+        },
+        "accuracy": 0.9444444444444444,
+        "macro avg": {
+          "precision": 0.9583333333333334,
+          "recall": 0.9444444444444445,
+          "f1-score": 0.9474747474747475,
+          "support": 36.0
+        },
+        "weighted avg": {
+          "precision": 0.9513888888888888,
+          "recall": 0.9444444444444444,
+          "f1-score": 0.9437710437710438,
+          "support": 36.0
+        }
+      },
+      "feature_importances": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.4439208727928651,
+        0.0,
+        0.0,
+        0.4353443403566751,
+        0.0,
+        0.0,
+        0.12073478685045996
+      ]
+    },
+    {
+      "model": "Post-pruned (1-SE)",
       "params": {
         "ccp_alpha": 0.07299566630552548
       },
@@ -616,7 +853,376 @@
           "f1-score": 0.8613168724279835,
           "support": 36.0
         }
-      }
+      },
+      "feature_importances": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.504877102100667,
+        0.0,
+        0.0,
+        0.4951228978993331,
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "criterion_comparison": [
+    {
+      "model": "Unpruned (gini)",
+      "params": {
+        "criterion": "gini",
+        "max_depth": null,
+        "min_samples_leaf": 1
+      },
+      "train_acc_mean": 1.0,
+      "cv_acc_mean": 0.9100738916256158,
+      "cv_acc_std": 0.05881855428680416,
+      "cv_acc_var": 0.0034596223283897276,
+      "train_f1_mean": 1.0,
+      "cv_f1_mean": 0.912416221379514,
+      "cv_f1_std": 0.0572563396420251,
+      "cv_f1_var": 0.0032782884292029356,
+      "acc_gap": 0.0899261083743842,
+      "f1_gap": 0.08758377862048605,
+      "test_acc": 0.9444444444444444,
+      "test_f1": 0.9457411645054665,
+      "tree_depth": 4,
+      "n_leaves": 8,
+      "n_nodes": 15,
+      "confusion_matrix": [
+        [
+          11,
+          1,
+          0
+        ],
+        [
+          0,
+          14,
+          0
+        ],
+        [
+          0,
+          1,
+          9
+        ]
+      ],
+      "classification_report": {
+        "0": {
+          "precision": 1.0,
+          "recall": 0.9166666666666666,
+          "f1-score": 0.9565217391304348,
+          "support": 12.0
+        },
+        "1": {
+          "precision": 0.875,
+          "recall": 1.0,
+          "f1-score": 0.9333333333333333,
+          "support": 14.0
+        },
+        "2": {
+          "precision": 1.0,
+          "recall": 0.9,
+          "f1-score": 0.9473684210526315,
+          "support": 10.0
+        },
+        "accuracy": 0.9444444444444444,
+        "macro avg": {
+          "precision": 0.9583333333333334,
+          "recall": 0.9388888888888888,
+          "f1-score": 0.9457411645054665,
+          "support": 36.0
+        },
+        "weighted avg": {
+          "precision": 0.9513888888888888,
+          "recall": 0.9444444444444444,
+          "f1-score": 0.9449614374099499,
+          "support": 36.0
+        }
+      },
+      "feature_importances": [
+        0.0,
+        0.018737746946161968,
+        0.02016328534128175,
+        0.02086547645286899,
+        0.0,
+        0.0,
+        0.40807302585314953,
+        0.0,
+        0.0,
+        0.4001890722995693,
+        0.0,
+        0.020986276579701413,
+        0.11098511652726709
+      ]
+    },
+    {
+      "model": "Pre-pruned (gini)",
+      "params": {
+        "criterion": "gini",
+        "max_depth": 3,
+        "min_samples_leaf": 3
+      },
+      "train_acc_mean": 0.977470889613414,
+      "cv_acc_mean": 0.9157635467980296,
+      "cv_acc_std": 0.05987340556566893,
+      "cv_acc_var": 0.003584824694031075,
+      "train_f1_mean": 0.9783784179190123,
+      "cv_f1_mean": 0.9182704465598664,
+      "cv_f1_std": 0.057425397347874475,
+      "cv_f1_var": 0.0032976762605612686,
+      "acc_gap": 0.06170734281538437,
+      "f1_gap": 0.060107971359145806,
+      "test_acc": 0.9444444444444444,
+      "test_f1": 0.9474747474747475,
+      "tree_depth": 3,
+      "n_leaves": 6,
+      "n_nodes": 11,
+      "confusion_matrix": [
+        [
+          10,
+          2,
+          0
+        ],
+        [
+          0,
+          14,
+          0
+        ],
+        [
+          0,
+          0,
+          10
+        ]
+      ],
+      "classification_report": {
+        "0": {
+          "precision": 1.0,
+          "recall": 0.8333333333333334,
+          "f1-score": 0.9090909090909091,
+          "support": 12.0
+        },
+        "1": {
+          "precision": 0.875,
+          "recall": 1.0,
+          "f1-score": 0.9333333333333333,
+          "support": 14.0
+        },
+        "2": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 10.0
+        },
+        "accuracy": 0.9444444444444444,
+        "macro avg": {
+          "precision": 0.9583333333333334,
+          "recall": 0.9444444444444445,
+          "f1-score": 0.9474747474747475,
+          "support": 36.0
+        },
+        "weighted avg": {
+          "precision": 0.9513888888888888,
+          "recall": 0.9444444444444444,
+          "f1-score": 0.9437710437710438,
+          "support": 36.0
+        }
+      },
+      "feature_importances": [
+        0.0,
+        0.007000084009224156,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.4335260361546006,
+        0.0,
+        0.0,
+        0.4415662148058057,
+        0.0,
+        0.0,
+        0.11790766503036972
+      ]
+    },
+    {
+      "model": "Unpruned (entropy)",
+      "params": {
+        "criterion": "entropy",
+        "max_depth": null,
+        "min_samples_leaf": 1
+      },
+      "train_acc_mean": 1.0,
+      "cv_acc_mean": 0.8988423645320198,
+      "cv_acc_std": 0.05892503048154021,
+      "cv_acc_var": 0.0034721592172504427,
+      "train_f1_mean": 1.0,
+      "cv_f1_mean": 0.9008284777112479,
+      "cv_f1_std": 0.057885910328853575,
+      "cv_f1_var": 0.003350778614600077,
+      "acc_gap": 0.10115763546798018,
+      "f1_gap": 0.09917152228875215,
+      "test_acc": 0.9722222222222222,
+      "test_f1": 0.9709618874773139,
+      "tree_depth": 4,
+      "n_leaves": 8,
+      "n_nodes": 15,
+      "confusion_matrix": [
+        [
+          12,
+          0,
+          0
+        ],
+        [
+          0,
+          14,
+          0
+        ],
+        [
+          0,
+          1,
+          9
+        ]
+      ],
+      "classification_report": {
+        "0": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 12.0
+        },
+        "1": {
+          "precision": 0.9333333333333333,
+          "recall": 1.0,
+          "f1-score": 0.9655172413793104,
+          "support": 14.0
+        },
+        "2": {
+          "precision": 1.0,
+          "recall": 0.9,
+          "f1-score": 0.9473684210526315,
+          "support": 10.0
+        },
+        "accuracy": 0.9722222222222222,
+        "macro avg": {
+          "precision": 0.9777777777777779,
+          "recall": 0.9666666666666667,
+          "f1-score": 0.9709618874773139,
+          "support": 36.0
+        },
+        "weighted avg": {
+          "precision": 0.974074074074074,
+          "recall": 0.9722222222222222,
+          "f1-score": 0.9719701552732407,
+          "support": 36.0
+        }
+      },
+      "feature_importances": [
+        0.018117753978046387,
+        0.0,
+        0.0,
+        0.030181589848246756,
+        0.0,
+        0.0,
+        0.4030862800010005,
+        0.0,
+        0.0,
+        0.2481585421240505,
+        0.012392520384541465,
+        0.0,
+        0.2880633136641144
+      ]
+    },
+    {
+      "model": "Pre-pruned (entropy)",
+      "params": {
+        "criterion": "entropy",
+        "max_depth": 3,
+        "min_samples_leaf": 3
+      },
+      "train_acc_mean": 0.9839838534389069,
+      "cv_acc_mean": 0.904458128078818,
+      "cv_acc_std": 0.061549752975098855,
+      "cv_acc_var": 0.0037883720912956905,
+      "train_f1_mean": 0.9845103509519185,
+      "cv_f1_mean": 0.9066769895375362,
+      "cv_f1_std": 0.05985137086395307,
+      "cv_f1_var": 0.0035821865942944507,
+      "acc_gap": 0.07952572536008895,
+      "f1_gap": 0.07783336141438235,
+      "test_acc": 1.0,
+      "test_f1": 1.0,
+      "tree_depth": 3,
+      "n_leaves": 7,
+      "n_nodes": 13,
+      "confusion_matrix": [
+        [
+          12,
+          0,
+          0
+        ],
+        [
+          0,
+          14,
+          0
+        ],
+        [
+          0,
+          0,
+          10
+        ]
+      ],
+      "classification_report": {
+        "0": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 12.0
+        },
+        "1": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 14.0
+        },
+        "2": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 10.0
+        },
+        "accuracy": 1.0,
+        "macro avg": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 36.0
+        },
+        "weighted avg": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 36.0
+        }
+      },
+      "feature_importances": [
+        0.0185782158144237,
+        0.018241177799132893,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.413330698207179,
+        0.0,
+        0.0,
+        0.2544654794054385,
+        0.0,
+        0.0,
+        0.295384428773826
+      ]
     }
   ]
 }

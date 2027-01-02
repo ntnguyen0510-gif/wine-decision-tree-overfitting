@@ -361,7 +361,18 @@ def write_comparison_csv(models: list[dict], out_path: Path) -> None:
         writer = csv.DictWriter(f, fieldnames=fields)
         writer.writeheader()
         for m in models:
-            writer.writerow({k: (f"{m[k]:.4f}" if isinstance(m[k], float) else m[k]) for k in fields})
+            writer.writerow(
+                {
+                    k: (
+                        f"{m[k]:.5f}"
+                        if k in {"cv_acc_var", "cv_f1_var"}
+                        else f"{m[k]:.4f}"
+                        if isinstance(m[k], float)
+                        else m[k]
+                    )
+                    for k in fields
+                }
+            )
 
 
 def run_experiment(output_dir: Path = OUTPUT_DIR) -> dict:

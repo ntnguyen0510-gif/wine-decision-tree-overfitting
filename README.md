@@ -43,7 +43,7 @@
 
 - `max_depth=1` bị **underfitting** nặng (`CV Macro-F1 = 0.5023`).
 - `max_depth=3` đạt cân bằng bias–variance tốt nhất (`CV Macro-F1 = 0.9161`, `Var(F1) = 0.00250`).
-- Từ `max_depth >= 4`, `Train Acc` tiệm cận `1.0` nhưng `CV F1` giảm nhẹ và phương sai tăng rõ rệt (`0.00250 → 0.00328`).
+- Từ `max_depth >= 4`, `Train Acc` tiệm cận `1.0` nhưng `CV F1` giảm nhẹ và phương sai tăng rõ rệt (`0.00250 → 0.00328`). Các mức `max_depth = 6, 8, 10` (đã khảo sát đầy đủ trong `outputs/results.json`) cho kết quả trùng hoàn toàn với `None` vì cây tự dừng ở độ sâu `4`.
 
 ![Khảo sát max_depth](outputs/01_max_depth.png)
 
@@ -71,7 +71,7 @@
 Quy tắc chọn tham số trên tập train:
 - **Pre-pruned:** chọn `(max_depth, min_samples_leaf)` đạt `CV Macro-F1` cao nhất (phá hòa theo phương sai thấp hơn, cây đơn giản hơn) → `max_depth=3, min_samples_leaf=3`.
 - **Post-pruned (moderate):** chọn `ccp_alpha` lớn nhất với độ giảm `CV Macro-F1 <= 0.005` so với đỉnh `0.9124` → `ccp_alpha = 0.01372` (`4` lá).
-- **Post-pruned (1-SE):** chọn `ccp_alpha` lớn nhất thỏa `CV Macro-F1 >= max_F1 - std / sqrt(50) = 0.9043` → `ccp_alpha = 0.07300` (`3` lá).
+- **Post-pruned (1-SE):** chọn `ccp_alpha` lớn nhất thỏa `CV Macro-F1 >= max_F1 - std / sqrt(50) = 0.9043` → `ccp_alpha = 0.07300` (`3` lá). Lưu ý: các fold của `RepeatedStratifiedKFold` không hoàn toàn độc lập nên `std / sqrt(50)` chặt hơn `std / sqrt(5) = 0.8868`, nhưng cả hai ngưỡng đều chọn cùng `ccp_alpha = 0.07300`. Danh sách ứng viên `ccp_alpha` được trích từ `cost_complexity_pruning_path(X_train, y_train)` (tập test không bao giờ được chạm vào).
 
 | Mô hình | Depth | Số lá | Số nút | Train Acc | CV Acc | Var(CV Acc) | CV Macro-F1 | Var(CV F1) | GapAcc | Test Acc | Test Macro-F1 |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
@@ -83,7 +83,7 @@ Quy tắc chọn tham số trên tập train:
 ![Khảo sát ccp_alpha và so sánh mô hình](outputs/03_ccp_and_comparison.png)
 
 ### Minh họa cấu trúc cây chưa cắt tỉa vs Post-pruned moderate
-Cây chưa cắt tỉa tạo **4 lá chỉ chứa 1 mẫu** (`samples = 1`) để đạt `Train Acc = 100%`. Cắt tỉa vừa phải (`ccp_alpha = 0.0137`) giảm **một nửa số lá (`8 → 4`)**, đạt phương sai CV thấp nhất (`VarF1 = 0.00322`) trong khi vẫn giữ nguyên `Test Acc = 0.9444` và `Test Macro-F1 = 0.9475`.
+Cây chưa cắt tỉa tạo **4 lá chỉ chứa 1 mẫu** (`samples = 1`, kích thước các lá: `[1, 1, 1, 1, 7, 38, 44, 49]`) để đạt `Train Acc = 100%`. Cắt tỉa vừa phải (`ccp_alpha = 0.01372`) giảm **một nửa số lá (`8 → 4`, kích thước các lá: `[8, 39, 44, 51]`)**, đạt phương sai CV **thấp nhất trong 4 mô hình so sánh** (`VarF1 = 0.00322`), giữ nguyên `Test Acc = 0.9444` và tăng nhẹ `Test Macro-F1` (`0.9457 → 0.9475`). Do trên các fold train nhỏ hơn (`~113` mẫu) `α = 0.01372` chỉ cắt nhẹ (trung bình `6.44` lá so với `6.70` lá của `Unpruned`), khoảng cách `GapAcc` trung bình CV vẫn là `0.0899`.
 
 ![So sánh cây chưa cắt tỉa và sau cắt tỉa](outputs/04_trees.png)
 
@@ -97,6 +97,9 @@ Cây chưa cắt tỉa tạo **4 lá chỉ chứa 1 mẫu** (`samples = 1`) đ�
 | **Pre-pruned** | `class_0` | 1.0000 | 0.8333 | 0.9091 | 12 |
 | **Pre-pruned** | `class_1` | 0.8750 | 1.0000 | 0.9333 | 14 |
 | **Pre-pruned** | `class_2` | 1.0000 | 1.0000 | 1.0000 | 10 |
+| **Post-pruned (moderate)** | `class_0` | 1.0000 | 0.8333 | 0.9091 | 12 |
+| **Post-pruned (moderate)** | `class_1` | 0.8750 | 1.0000 | 0.9333 | 14 |
+| **Post-pruned (moderate)** | `class_2` | 1.0000 | 1.0000 | 1.0000 | 10 |
 | **Post-pruned (1-SE)** | `class_0` | 0.7692 | 0.8333 | 0.8000 | 12 |
 | **Post-pruned (1-SE)** | `class_1` | 0.8462 | 0.7857 | 0.8148 | 14 |
 | **Post-pruned (1-SE)** | `class_2` | 1.0000 | 1.0000 | 1.0000 | 10 |
@@ -115,14 +118,14 @@ Cây chưa cắt tỉa tạo **4 lá chỉ chứa 1 mẫu** (`samples = 1`) đ�
 | `Unpruned (entropy)` | 4 | 8 | 0.9008 | 0.00335 | 0.9710 |
 | `Pre-pruned (entropy)` | 3 | 7 | 0.9067 | 0.00358 | 1.0000 |
 
-Trên `50` fold `RepeatedStratifiedKFold`, **`gini` vượt trội hơn `entropy`** (~`+0.0116` F1) và ổn định hơn ở cả hai cấu hình. Việc `entropy` tình cờ đạt `0.9710`–`1.0000` trên tập test `36` mẫu minh họa rõ rủi ro của **small-sample variance** — lý do phải chọn mô hình bằng **CV**, không nhìn điểm `test` để chọn.
+Trên `50` fold `RepeatedStratifiedKFold`, **`gini` vượt trội hơn `entropy`** (~`+0.0116` F1) và ổn định hơn ở cả hai cấu hình (lưu ý: cặp `(max_depth=3, min_samples_leaf=3)` được tinh chỉnh theo `gini`, chưa tinh chỉnh riêng cho `entropy`). Việc `entropy` tình cờ đạt `0.9710`–`1.0000` trên tập test `36` mẫu minh họa rõ rủi ro của **small-sample variance** — lý do phải chọn mô hình bằng **CV**, không nhìn điểm `test` để chọn.
 
 ## 8. Kết luận & Hạn chế
 
 ### Kết luận
 1. **Cây chưa cắt tỉa (`Unpruned`)** bị overfitting rõ rệt (`Train Acc = 100%`, `GapAcc = 0.0899`, tạo `4` lá `samples=1`).
 2. **`Pre-pruned` (`max_depth=3, min_samples_leaf=3`)** là mô hình tổng thể tốt nhất: đạt `CV Acc = 0.9158`, `CV Macro-F1 = 0.9183`, giảm `GapAcc` **~31%** (`0.0899 → 0.0617`) và đạt `Test Macro-F1 = 0.9475`.
-3. **`Post-pruned (moderate)` (`ccp_alpha = 0.0137`)** là phương án tối giản tốt nhất (`4` lá, phương sai `VarF1 = 0.00322` thấp nhất), trong khi **`Post-pruned (1-SE)` (`0.0730`)** cắt quá mạnh dẫn đến underfitting (`Test Acc = 0.8611`).
+3. **`Post-pruned (moderate)` (`ccp_alpha = 0.01372`)** là phương án tối giản tốt nhất trên tập train (`4` lá, phương sai `VarF1 = 0.00322` thấp nhất trong 4 mô hình so sánh), trong khi **`Post-pruned (1-SE)` (`0.07300`)** cắt quá mạnh dẫn đến underfitting (`Test Acc = 0.8611`).
 
 ### Hạn chế
 - Bộ dữ liệu `load_wine()` nhỏ (`178` mẫu), riêng tập test chỉ có `36` mẫu nên điểm holdout dao động mạnh theo `random_state` (đã khắc phục một phần nhờ `5x10` Repeated Stratified CV).
